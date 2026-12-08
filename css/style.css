@@ -45,6 +45,7 @@
 
   /* 글꼴 */
   --font-sans: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: "Gowun Batang", "Noto Serif KR", serif; /* 제목용: 장부·종이 느낌의 따뜻한 명조 */
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --fs-xs: 0.8rem;
   --fs-sm: 0.9rem;
@@ -159,6 +160,26 @@ textarea {
   outline-offset: 3px;
 }
 
+/* 브라우저 기본 요소도 팔레트에 맞추기: 선택 영역, 입력 커서, 체크 색, 스크롤바 */
+html {
+  accent-color: var(--color-primary);
+  scrollbar-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent) transparent;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  color: var(--color-text);
+}
+
+input,
+textarea {
+  caret-color: var(--color-primary);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -214,20 +235,13 @@ section {
   margin-bottom: var(--space-6);
 }
 
-.section-eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: var(--color-primary);
-  letter-spacing: 0.04em;
-}
-
 .section-title {
-  margin-top: var(--space-1);
+  font-family: var(--font-display);
   font-size: var(--fs-2xl);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .section-lead {
@@ -337,10 +351,10 @@ section {
 }
 
 .nav__logo {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--fs-lg);
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
   text-decoration: none;
 }
 
@@ -491,23 +505,29 @@ section {
   background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 62%);
 }
 
-.hero__greeting {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--color-primary);
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 내용이 길어도 화면 밖으로 넘치지 않게 */
+  gap: var(--space-7);
+  align-items: center;
 }
 
 .hero__title {
-  margin-top: var(--space-3);
+  font-family: var(--font-display);
   font-size: var(--fs-hero);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
 }
 
 .hero__name {
   color: var(--color-primary);
-  background: linear-gradient(transparent 68%, color-mix(in srgb, var(--color-accent) 28%, transparent) 68%);
+  background: linear-gradient(
+    transparent 66%,
+    color-mix(in srgb, var(--color-accent) 20%, transparent) 66%,
+    color-mix(in srgb, var(--color-accent) 20%, transparent) 90%,
+    transparent 90%
+  );
 }
 
 .hero__role {
@@ -546,6 +566,83 @@ section {
   margin-top: var(--space-6);
 }
 
+/* 성장 장부: 회계 장부처럼 줄을 긋고, 마지막 '잔액' 위에 회계식 이중선을 둡니다 */
+.ledger {
+  position: relative;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  /* 왼쪽 여백선 하나: 장부 용지의 붉은 세로줄 */
+  background-image: linear-gradient(
+    to right,
+    transparent calc(4.25rem + var(--space-5)),
+    color-mix(in srgb, var(--color-accent) 35%, transparent) calc(4.25rem + var(--space-5)),
+    color-mix(in srgb, var(--color-accent) 35%, transparent) calc(4.25rem + var(--space-5) + 1px),
+    transparent calc(4.25rem + var(--space-5) + 1px)
+  );
+}
+
+.ledger__caption {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.ledger__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+/* 첫 번째 열(구분)만 좁게: 여백선 위치와 맞춥니다 */
+.ledger__table thead th:first-child {
+  width: 4.25rem;
+}
+
+.ledger__table th,
+.ledger__table td {
+  padding: 0.7rem 0;
+  text-align: left;
+  vertical-align: baseline;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ledger__table th {
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.ledger__table td,
+.ledger__table thead th + th {
+  padding-left: var(--space-4);
+  font-weight: 500;
+}
+
+.ledger__table thead th {
+  padding-block: 0 0.5rem;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  border-bottom-color: var(--color-text-muted);
+}
+
+.ledger__table tfoot th,
+.ledger__table tfoot td {
+  border-top: 4px double var(--color-text);
+  border-bottom: 0;
+  padding-top: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.ledger__table tfoot td {
+  color: var(--color-primary);
+  font-size: var(--fs-base);
+}
+
 /* ---------- 6. About ---------- */
 .about__grid {
   display: grid;
@@ -575,72 +672,90 @@ section {
 }
 
 .about__text > p {
+  max-width: 62ch;
   margin-top: var(--space-4);
 }
 
-.about__text > .section-eyebrow {
-  margin-top: 0;
-}
-
-.about__facts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-3);
+.about__text > .section-title + p {
   margin-top: var(--space-5);
 }
 
+/* 정보 목록: 상자 대신 장부처럼 줄로 나눈 목록 */
+.about__facts {
+  display: grid;
+  column-gap: var(--space-6);
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
 .fact {
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .fact dt {
-  font-size: var(--fs-xs);
+  flex-shrink: 0;
+  font-size: var(--fs-sm);
   color: var(--color-text-muted);
 }
 
 .fact dd {
+  flex: 1;
   font-weight: 700;
+  text-align: right;
 }
 
 /* ---------- 7. Skills ---------- */
-.skills__grid {
+/* 카드를 나열하는 대신, 분류(왼쪽)와 기술(오른쪽)을 한 줄씩 정리한 목록 */
+.skills__list {
+  border-top: 1.5px solid var(--color-text);
+}
+
+.skill-row {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.skill-card {
-  padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--transition), box-shadow var(--transition);
+.skill-row__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
 }
 
-.skill-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.skill-card__icon {
+.skill-row__icon {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: var(--radius-md);
+  border-radius: 50%;
   background-color: var(--color-primary-soft);
-  font-size: 1.4rem;
+  color: var(--color-primary);
 }
 
-.skill-card__title {
-  margin-top: var(--space-4);
-  font-size: var(--fs-lg);
+.skill-row__icon svg,
+.state__icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.skill-card__desc {
+.skill-row__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: 1.3;
+}
+
+.skill-row__desc {
   font-size: var(--fs-sm);
   color: var(--color-text-muted);
 }
@@ -648,8 +763,8 @@ section {
 .chip-list {
   display: flex;
   flex-wrap: wrap;
+  align-content: center;
   gap: var(--space-2);
-  margin-top: var(--space-4);
 }
 
 .chip {
@@ -760,9 +875,25 @@ section {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
-  font-family: var(--font-mono);
   font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
+}
+
+.project-card__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.meta-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .project-card__links {
@@ -836,8 +967,23 @@ section {
 }
 
 .state__icon {
-  font-size: 2rem;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.state--error .state__icon {
+  background-color: color-mix(in srgb, var(--color-danger) 14%, transparent);
+  color: var(--color-danger);
+}
+
+.state__icon svg {
+  width: 26px;
+  height: 26px;
 }
 
 .state__title {
@@ -883,7 +1029,7 @@ section {
 .contact__mail {
   display: inline-block;
   margin-top: var(--space-5);
-  font-family: var(--font-mono);
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--color-primary);
   text-decoration-thickness: 2px;
@@ -927,7 +1073,8 @@ section {
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: color-mix(in srgb, var(--color-text-muted) 70%, transparent);
+  color: var(--color-text-muted);
+  opacity: 0.85;
 }
 
 .form-field input:focus,
@@ -1089,24 +1236,59 @@ section {
 
   /* fill-mode를 backwards로 두면 애니메이션이 끝난 뒤 hover 효과(transform)를 방해하지 않습니다 */
   .js .reveal.visible {
-    animation: reveal-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation: reveal-up 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   .projects__grid .reveal:nth-child(3n + 2),
-  .skills__grid .reveal:nth-child(3n + 2) {
-    animation-delay: 90ms;
+  .skills__list .reveal:nth-child(2) {
+    animation-delay: 80ms;
   }
 
   .projects__grid .reveal:nth-child(3n + 3),
-  .skills__grid .reveal:nth-child(3n + 3) {
-    animation-delay: 180ms;
+  .skills__list .reveal:nth-child(3) {
+    animation-delay: 160ms;
   }
+
+  /* 첫 화면의 한 장면: 글이 먼저 떠오르고, 장부가 한 줄씩 기입된 뒤 마지막에 '잔액'이 적힙니다 */
+  .hero__copy > * {
+    animation: reveal-up 1000ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .hero__copy > :nth-child(2) { animation-delay: 120ms; }
+  .hero__copy > :nth-child(3) { animation-delay: 220ms; }
+  .hero__copy > :nth-child(4) { animation-delay: 320ms; }
+
+  .ledger {
+    animation: reveal-up 1000ms 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .ledger tbody tr,
+  .ledger tfoot tr {
+    animation: ledger-entry 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .ledger tbody tr:nth-child(1) { animation-delay: 600ms; }
+  .ledger tbody tr:nth-child(2) { animation-delay: 750ms; }
+  .ledger tbody tr:nth-child(3) { animation-delay: 900ms; }
+  .ledger tbody tr:nth-child(4) { animation-delay: 1050ms; }
+  .ledger tfoot tr { animation-delay: 1350ms; }
 }
 
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes ledger-entry {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -1177,7 +1359,13 @@ section {
     width: 100%;
   }
 
-  .skills__grid {
+  .skill-row {
+    grid-template-columns: minmax(16rem, 1fr) 1.6fr;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .about__facts {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1205,8 +1393,9 @@ section {
     gap: var(--space-8);
   }
 
-  .skills__grid {
-    grid-template-columns: repeat(3, 1fr);
+  .hero__inner {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-8);
   }
 
   .contact__grid {

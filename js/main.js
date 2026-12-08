@@ -58,6 +58,15 @@ const isHttpUrl = (url) => /^https?:\/\//i.test(url ?? '');
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
 
+/* 상태 화면과 카드에 쓰는 SVG 아이콘 (이모지 대신 같은 선 굵기로 직접 그린 아이콘) */
+const ICONS = {
+  alert: '<svg viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z" /><path d="M12 10v4.5M12 17.2v.3" /></svg>',
+  empty: '<svg viewBox="0 0 24 24"><path d="M3 13.5 5.5 5h13l2.5 8.5V19H3z" /><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5" /></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" /></svg>',
+  fork: '<svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2" /><circle cx="18" cy="5" r="2" /><circle cx="12" cy="19" r="2" /><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5" /></svg>',
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>',
+};
+
 /* ==========================================================================
    흐름 1. 다크 모드: 클릭 → state.theme 변경(+저장) → 전체 테마 변경
    ========================================================================== */
@@ -238,9 +247,9 @@ const createProjectCard = ({ name, description, url, homepage, language, stars, 
     </div>
     <p class="project-card__desc">${description ? escapeHTML(description) : '아직 설명이 없는 저장소예요.'}</p>
     <ul class="project-card__meta">
-      <li><span aria-hidden="true">★</span> 스타 ${stars}</li>
-      <li><span aria-hidden="true">⑂</span> 포크 ${forks}</li>
-      <li><time datetime="${escapeHTML(updatedAt)}">${formatDate(updatedAt)}</time></li>
+      <li><span class="meta-icon" aria-hidden="true">${ICONS.star}</span>스타 ${stars}</li>
+      <li><span class="meta-icon" aria-hidden="true">${ICONS.fork}</span>포크 ${forks}</li>
+      <li><span class="meta-icon" aria-hidden="true">${ICONS.clock}</span><time datetime="${escapeHTML(updatedAt)}">${formatDate(updatedAt)}</time></li>
     </ul>
     <div class="project-card__links">
       <a class="project-card__link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">코드 보기 →</a>
@@ -308,7 +317,7 @@ const renderProjects = () => {
   } else if (status === 'error') {
     projectsStatus.innerHTML = `
       <div class="state state--error" role="alert">
-        <span class="state__icon" aria-hidden="true">⚠️</span>
+        <span class="state__icon" aria-hidden="true">${ICONS.alert}</span>
         <p class="state__title">프로젝트를 불러올 수 없습니다.</p>
         <p class="state__detail">${escapeHTML(error)}</p>
         <button type="button" class="btn btn--primary" data-action="retry">다시 시도</button>
@@ -316,7 +325,7 @@ const renderProjects = () => {
   } else if (status === 'empty') {
     projectsStatus.innerHTML = `
       <div class="state state--empty">
-        <span class="state__icon" aria-hidden="true">📭</span>
+        <span class="state__icon" aria-hidden="true">${ICONS.empty}</span>
         <p class="state__title">표시할 프로젝트가 없습니다.</p>
         <p class="state__detail">GitHub에 공개 저장소를 만들면 이곳에 자동으로 나타나요.</p>
       </div>`;
