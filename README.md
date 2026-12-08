@@ -85,7 +85,7 @@ GitHub API는 인증 없이 **시간당 60회**만 호출할 수 있어서, 같�
 ## ✏️ 내 정보로 바꾸기
 
 1. `js/config.js`의 `githubUsername`을 내 GitHub 아이디로 변경
-2. `index.html`에서 `✏️` 표시가 있는 곳(이름, 자기소개, 기술, 이메일, LinkedIn) 수정
+2. `index.html`에서 `✏️` 표시가 있는 곳(이름, 자기소개, 기술, 이메일) 수정
 3. `images/profile.svg`를 내 사진으로 바꾸고 `<img>`의 `src`, `alt` 수정
 
 ## 🚀 배포 (GitHub Pages)
