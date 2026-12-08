@@ -16,9 +16,9 @@ const CONFIG = Object.freeze({
 
   // Hero 섹션 타이핑 효과 문구 (순서대로 돌아가며 나타납니다)
   typingPhrases: [
-    '프론트엔드 개발자를 꿈꿉니다.',
-    '클릭 하나의 경험까지 고민합니다.',
-    'HTML · CSS · JavaScript로 시작했어요.',
+    '코디세이에서 개발을 배우는 엄마예요.',
+    '바이브코딩에서 진짜 코딩으로.',
+    '회계 전공자, 코드를 공부합니다.',
   ],
 
   // (선택) Formspree 주소. 예: 'https://formspree.io/f/abcdwxyz'
