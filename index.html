@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ 이름과 소개 문구를 내 것으로 바꾸세요 -->
+  <title>예승아 | 프론트엔드 개발자 포트폴리오</title>
+  <meta name="description" content="HTML, CSS, JavaScript로 처음부터 만든 예승아의 포트폴리오입니다." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+
+  <!--
+    테마(라이트/다크)를 화면이 그려지기 "전에" 적용해야 새로고침할 때 하얗게 깜빡이지 않습니다.
+    그래서 이 아주 작은 파일 하나만 defer 없이 먼저 읽습니다. (나머지 JS는 모두 defer)
+  -->
+  <script src="js/theme-init.js"></script>
+
+  <!-- 웹 폰트 (Google Fonts: 허용 항목) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+  />
+
+  <!-- 외부 스타일시트 -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- 외부 JavaScript: defer → HTML을 다 읽은 뒤, 적힌 순서대로 실행 -->
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- ========== Header / Navigation (Flexbox) ========== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a class="nav__logo" href="#hero">SEUNGA<span>.</span></a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="다크 모드로 전환">
+          <!-- 라이트 모드일 때 보이는 달 아이콘 -->
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <!-- 다크 모드일 때 보이는 해 아이콘 -->
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" />
+          </svg>
+        </button>
+
+        <button class="icon-btn nav__toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ========== Hero ========== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="hero__greeting reveal">안녕하세요! 👋</p>
+        <!-- ✏️ 이름 -->
+        <h1 class="hero__title reveal" id="hero-title">저는 <span class="hero__name">예승아</span>입니다.</h1>
+        <p class="hero__role reveal">
+          <span class="visually-hidden" id="typing-sr"></span>
+          <!-- 타이핑 효과가 쓰는 문구는 js/config.js의 typingPhrases에서 바꿉니다 -->
+          <span id="typing-text" aria-hidden="true">프론트엔드 개발자를 꿈꿉니다.</span><span class="caret" aria-hidden="true"></span>
+        </p>
+        <p class="hero__desc reveal">
+          사용자가 누르는 버튼 하나가 화면을 어떻게 바꾸는지 궁금해서 웹 개발을 시작했어요.
+          라이브러리 없이 HTML, CSS, JavaScript만으로 이 사이트를 처음부터 만들었습니다.
+        </p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#projects">프로젝트 보기</a>
+          <a class="btn btn--ghost" href="#contact">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <figure class="about__photo reveal">
+          <!-- ✏️ 내 사진으로 바꾸려면 images/ 폴더에 넣고 src와 alt를 수정하세요 -->
+          <img src="images/profile.svg" alt="노트북 앞에서 웃고 있는 예승아의 프로필 일러스트" width="320" height="320" />
+        </figure>
+
+        <div class="about__text">
+          <p class="section-eyebrow reveal">01. About</p>
+          <h2 class="section-title reveal" id="about-title">이런 사람이에요</h2>
+          <!-- ✏️ 자기소개 -->
+          <p class="reveal">
+            화면 뒤에서 무슨 일이 일어나는지 직접 확인해야 직성이 풀리는 개발 입문자입니다.
+            요즘은 <strong>“이벤트 → 상태 → 화면”</strong>이 어떻게 이어지는지를 손으로 구현해 보며 익히고 있어요.
+          </p>
+          <p class="reveal">
+            작은 기능이라도 모바일과 데스크톱, 밝은 화면과 어두운 화면에서 모두 편하게 쓰이도록 만드는 것을 좋아합니다.
+          </p>
+
+          <dl class="about__facts reveal">
+            <div class="fact"><dt>사는 곳</dt><dd>서울</dd></div>
+            <div class="fact"><dt>관심 분야</dt><dd>프론트엔드 · UX</dd></div>
+            <div class="fact"><dt>요즘 배우는 것</dt><dd>React</dd></div>
+            <div class="fact"><dt>좋아하는 것</dt><dd>커피 · 책 · 산책</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Skills ========== -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow reveal">02. Skills</p>
+          <h2 class="section-title reveal" id="skills-title">다룰 수 있는 기술</h2>
+          <p class="section-lead reveal">지금 쓸 수 있는 것과, 지금 배우고 있는 것을 솔직하게 나눴어요.</p>
+        </header>
+
+        <!-- ✏️ 기술 스택 -->
+        <div class="skills__grid">
+          <article class="skill-card reveal">
+            <span class="skill-card__icon" aria-hidden="true">🧱</span>
+            <h3 class="skill-card__title">Frontend</h3>
+            <p class="skill-card__desc">웹 페이지의 구조, 스타일, 동작</p>
+            <ul class="chip-list">
+              <li class="chip">HTML5</li>
+              <li class="chip">CSS3</li>
+              <li class="chip">JavaScript (ES6+)</li>
+              <li class="chip">반응형 웹</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-card__icon" aria-hidden="true">🛠️</span>
+            <h3 class="skill-card__title">Tools</h3>
+            <p class="skill-card__desc">협업과 개발을 돕는 도구</p>
+            <ul class="chip-list">
+              <li class="chip">Git &amp; GitHub</li>
+              <li class="chip">VS Code</li>
+              <li class="chip">Chrome DevTools</li>
+              <li class="chip">Figma</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-card__icon" aria-hidden="true">🌱</span>
+            <h3 class="skill-card__title">Learning</h3>
+            <p class="skill-card__desc">다음 단계로 배우는 중</p>
+            <ul class="chip-list">
+              <li class="chip">React</li>
+              <li class="chip">TypeScript</li>
+              <li class="chip">웹 접근성</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Projects (GitHub API) ========== -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow reveal">03. Projects</p>
+          <h2 class="section-title reveal" id="projects-title">GitHub 프로젝트</h2>
+          <p class="section-lead reveal">GitHub API에서 실시간으로 불러온 저장소 목록이에요. 언어별로 골라 볼 수 있습니다.</p>
+        </header>
+
+        <!-- 언어 필터 버튼: JS가 저장소 데이터를 보고 만들어 넣습니다 -->
+        <div class="filter-bar" id="project-filters" role="group" aria-label="언어별 필터" hidden></div>
+
+        <!-- 로딩 / 에러 / 빈 상태 / 요약 문구가 들어가는 자리 -->
+        <div class="projects__status" id="projects-status" aria-live="polite"></div>
+
+        <!-- 프로젝트 카드 (Grid: auto-fit + minmax) -->
+        <div class="projects__grid" id="projects-grid"></div>
+
+        <noscript>
+          <p class="state">JavaScript를 켜면 GitHub 프로젝트 목록을 볼 수 있어요.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__intro">
+          <p class="section-eyebrow reveal">04. Contact</p>
+          <h2 class="section-title reveal" id="contact-title">함께 이야기해요</h2>
+          <p class="section-lead reveal">
+            궁금한 점, 피드백, 함께하고 싶은 일이 있다면 편하게 남겨 주세요. 모든 메시지를 꼼꼼히 읽어요.
+          </p>
+          <!-- ✏️ 이메일 -->
+          <a class="contact__mail reveal" href="mailto:hello@example.com">hello@example.com</a>
+        </div>
+
+        <!-- novalidate: 브라우저 기본 검사 대신 JS로 직접 검사하고, 에러 문구를 입력칸 바로 아래에 보여 줍니다 -->
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-field">
+            <label for="name">이름</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="이름을 입력해 주세요" aria-describedby="name-error" />
+            <p class="form-field__error" id="name-error"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="email">이메일</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="hello@example.com" aria-describedby="email-error" />
+            <p class="form-field__error" id="email-error"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" maxlength="500" placeholder="안녕하세요! 포트폴리오 잘 봤어요." aria-describedby="message-error message-count"></textarea>
+            <div class="form-field__row">
+              <p class="form-field__error" id="message-error"></p>
+              <span class="form-field__count" id="message-count">0 / 500</span>
+            </div>
+          </div>
+
+          <div class="contact-form__footer">
+            <button class="btn btn--primary" type="submit">메시지 보내기</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <!-- ✏️ 이름 (연도는 JS가 자동으로 넣어요) -->
+      <p class="footer__copy">&copy; <span id="year">2026</span> 예승아. Made with HTML, CSS &amp; JavaScript.</p>
+
+      <ul class="social-list" aria-label="소셜 링크">
+        <li>
+          <!-- GitHub 주소는 js/config.js의 githubUsername으로 자동 설정돼요 -->
+          <a class="social-link" href="https://github.com/" data-github-link target="_blank" rel="noopener noreferrer" aria-label="GitHub (새 창)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.7 5.39-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z" /></svg>
+          </a>
+        </li>
+        <li>
+          <!-- ✏️ LinkedIn 주소 -->
+          <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (새 창)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" /></svg>
+          </a>
+        </li>
+        <li>
+          <!-- ✏️ 이메일 -->
+          <a class="social-link" href="mailto:hello@example.com" aria-label="이메일 보내기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H3.9v.9l8.1 5.6 8.1-5.6V7h-.5L12 12.2z" /></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- 스크롤 탑 버튼 -->
+  <button class="scroll-top" type="button" aria-label="맨 위로 이동">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z" /></svg>
+  </button>
+</body>
+</html>
