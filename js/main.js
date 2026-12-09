@@ -470,7 +470,9 @@ const renderFieldError = (name) => {
   const field = contactForm.elements[name];
   const message = state.form.errors[name] || '';
   document.querySelector(`#${name}-error`).textContent = message;
-  field.classList.toggle('is-invalid', Boolean(message));
+  // 에러가 있으면 빨간 테두리 클래스를 붙이고, 없으면 뗍니다.
+  if (message) field.classList.add('is-invalid');
+  else field.classList.remove('is-invalid');
   field.setAttribute('aria-invalid', String(Boolean(message)));
 };
 

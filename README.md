@@ -3,8 +3,8 @@
 외부 라이브러리 없이 **순수 HTML · CSS · JavaScript**로 처음부터 만든 반응형 포트폴리오입니다.
 "사용자 이벤트 → 상태 변경 → 화면 업데이트" 흐름을 직접 구현하는 것을 목표로 했습니다.
 
-- **배포 URL**: https://seunga-ye.github.io/portfolio/ ✏️
-- **저장소 URL**: https://github.com/SeungA-Ye/portfolio ✏️
+- **배포 URL**: https://seunga-ye.github.io/portfolio/
+- **저장소 URL**: https://github.com/SeungA-Ye/portfolio
 
 ## 📸 스크린샷
 
@@ -12,13 +12,27 @@
 | --- | --- | --- |
 | ![데스크톱 화면](screenshots/desktop.png) | ![모바일 화면](screenshots/mobile.png) | ![다크 모드 화면](screenshots/dark.png) |
 
-> 스크린샷은 `screenshots/` 폴더에 위 파일 이름으로 저장하세요. 크롬 개발자 도구(F12) → `Ctrl+Shift+P` → "Capture full size screenshot"을 쓰면 편합니다.
+## 🧭 페이지 구성
+
+과제 필수 섹션(Hero, About, Skills, Projects, Contact, Footer)에 제 이야기를 담은 섹션 3개를 더했습니다.
+
+| 섹션 | 내용 |
+| --- | --- |
+| Hero | 인사말, 타이핑 효과, CTA 버튼 2개, 나의 성장 장부 |
+| Work | 대표 프로젝트 '책벌레 토리' 소개와 앱 화면 (추가) |
+| About | 자기소개, 프로필 이미지 |
+| Skills | 할 수 있는 일과 기술 목록 |
+| Career | 걸어온 길: 학습, 팀 프로젝트, 활동, 사업, 전공 (추가) |
+| Projects | GitHub API로 불러온 저장소 카드, 언어별 필터 |
+| Fit | 함께 일한다면: 잘하는 것과 배우는 중인 것 (추가) |
+| Contact | 문의 폼 (이름, 이메일, 메시지), 이메일과 SNS |
+| Footer | 저작권, 소셜 링크 |
 
 ## 🛠 사용 기술
 
 - HTML5 (시맨틱 마크업), CSS3 (CSS 변수, Flexbox, Grid, 미디어 쿼리), JavaScript (ES6+)
 - GitHub REST API (`fetch` + `async/await`)
-- Google Fonts (Noto Sans KR, JetBrains Mono)
+- Google Fonts (Noto Sans KR, Gowun Batang, JetBrains Mono)
 - 개발 환경: VS Code + Live Server, 배포: GitHub Pages
 
 ## 📁 폴더 구조
@@ -29,9 +43,10 @@
 │   └── style.css       # 모바일 퍼스트 스타일, 라이트/다크 변수
 ├── js/
 │   ├── theme-init.js   # 첫 화면 전에 테마 적용 (깜빡임 방지)
-│   ├── config.js       # ✏️ GitHub 아이디 등 개인 설정
+│   ├── config.js       # GitHub 아이디, 타이핑 문구 등 설정
 │   └── main.js         # 모든 인터랙션 (이벤트 → 상태 → 렌더링)
-├── images/             # 프로필 이미지, 파비콘
+├── images/             # 프로필 이미지, 파비콘, 앱 화면(tori/)
+├── screenshots/        # README용 스크린샷
 └── README.md
 ```
 
@@ -82,24 +97,17 @@ GitHub API는 인증 없이 **시간당 60회**만 호출할 수 있어서, 같�
 1. VS Code에서 폴더를 열고 **Live Server** 확장을 설치합니다. (추천 확장으로 뜹니다)
 2. `index.html`에서 우클릭 → **Open with Live Server**
 
-## ✏️ 내 정보로 바꾸기
-
-1. `js/config.js`의 `githubUsername`을 내 GitHub 아이디로 변경
-2. `index.html`에서 `✏️` 표시가 있는 곳(이름, 자기소개, 기술, 이메일) 수정
-3. `images/profile.svg`를 내 사진으로 바꾸고 `<img>`의 `src`, `alt` 수정
-
 ## 🚀 배포 (GitHub Pages)
 
-1. GitHub에 새 저장소를 만들고 이 폴더를 push
+1. GitHub 저장소 `portfolio`에 이 폴더를 push
 2. 저장소 **Settings → Pages → Build and deployment**에서 Source: `Deploy from a branch`, Branch: `main` / `/(root)` 선택
-3. 1~2분 뒤 `https://<아이디>.github.io/<저장소이름>/`에서 확인
-   (저장소 이름을 `<아이디>.github.io`로 만들면 `https://<아이디>.github.io/`가 됩니다)
+3. `main`에 push하면 1~2분 뒤 https://seunga-ye.github.io/portfolio/ 에 반영됩니다.
 
 ## 📝 코드 규칙
 
 - `var` 없이 `const` / `let`만 사용
 - HTML에 `onclick` 없음: 모든 이벤트는 `addEventListener`
-- 인라인 스타일(`style="..."`) 없음: 상태는 클래스(`.active`, `.visible`, `.scrolled`, `.is-invalid`)로 표현
+- 인라인 스타일(`style="..."`) 없음: 상태는 클래스(`.active`, `.visible`, `.scrolled`, `.is-invalid`)로 표현하고 `classList.add / remove / toggle`로 바꿉니다
 - JS는 `defer`로 연결. 단, `theme-init.js`만 일부러 `defer` 없이 `<head>`에서 실행합니다. 화면이 그려지기 전에 테마를 정해야 다크 모드에서 새로고침할 때 하얀 화면이 번쩍이지 않기 때문입니다.
 - GitHub 데이터는 `innerHTML`에 넣기 전 `escapeHTML()`로 특수문자를 바꿔 XSS를 막습니다.
 
