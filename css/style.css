@@ -886,6 +886,47 @@ section {
   color: var(--color-text-muted);
 }
 
+/* 긴 설명은 접어 두고, 누르면 펼칩니다. <details>/<summary>라서 JS 없이 동작해요 */
+.career__more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--transition);
+}
+
+.career__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.career__more summary:hover {
+  color: var(--color-primary-hover);
+}
+
+/* 펼침 표시: 아래를 향한 꺾쇠가 열리면 위로 돕니다 */
+.career__more summary::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
+  transition: transform var(--transition);
+}
+
+.career__more[open] summary::after {
+  transform: translateY(0.1em) rotate(-135deg);
+}
+
+.career__more .career__desc {
+  padding-bottom: var(--space-2);
+}
+
 /* 강점과 한계를 나란히: 장부의 차변·대변처럼 두 칸 */
 .honest {
   display: grid;
@@ -1416,6 +1457,10 @@ section {
    → JS가 꺼져 있으면 내용이 숨겨지지 않아요.
    → 시스템에서 '동작 줄이기'를 켠 사람에게는 애니메이션을 보여주지 않아요. */
 @media (prefers-reduced-motion: no-preference) {
+  .career__more[open] .career__desc {
+    animation: reveal-up 400ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
   .js .reveal:not(.visible) {
     opacity: 0;
   }
