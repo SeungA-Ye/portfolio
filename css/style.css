@@ -151,6 +151,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 figure,
 dl,
@@ -249,12 +250,11 @@ section {
 }
 
 .section {
-  padding-block: var(--space-8);
+  padding-block: var(--space-7);
 }
 
 .section--alt {
   background-color: var(--color-surface-2);
-  border-block: 1px solid var(--color-border);
 }
 
 .section-header {
@@ -497,38 +497,7 @@ section {
 
 /* ---------- 5. Hero ---------- */
 .hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: 100svh;
-  padding-block: calc(var(--header-height) + var(--space-7)) var(--space-8);
-  overflow: hidden;
-}
-
-/* 장식용 배경 빛 (내용이 아니므로 CSS로만) */
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -15%;
-  right: -25%;
-  width: 70vmax;
-  height: 70vmax;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 62%);
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  bottom: -30%;
-  left: -20%;
-  width: 50vmax;
-  height: 50vmax;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 62%);
+  padding-block: calc(var(--header-height) + var(--space-6)) var(--space-7);
 }
 
 .hero__inner {
@@ -557,7 +526,7 @@ section {
 }
 
 .hero__role {
-  min-height: 1.75em;
+  min-height: 3.5em; /* 좁은 화면에서 타이핑 문구가 두 줄이 되어도 아래 내용이 들썩이지 않게 */
   margin-top: var(--space-4);
   font-size: var(--fs-xl);
   font-weight: 500;
@@ -686,15 +655,7 @@ section {
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  border: 6px solid var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  transform: rotate(-2deg);
-  transition: transform 400ms ease;
-}
-
-.about__photo:hover img {
-  transform: rotate(0deg) scale(1.02);
+  border-radius: var(--radius-md);
 }
 
 .about__text > p {
@@ -742,29 +703,11 @@ section {
 
 .skill-row {
   display: grid;
-  gap: var(--space-4);
-  padding-block: var(--space-5);
+  gap: var(--space-3);
+  padding-block: var(--space-4);
   border-bottom: 1px solid var(--color-border);
 }
 
-.skill-row__head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.skill-row__icon {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: var(--color-primary-soft);
-  color: var(--color-primary);
-}
-
-.skill-row__icon svg,
 .state__icon svg {
   width: 22px;
   height: 22px;
@@ -790,16 +733,17 @@ section {
   display: flex;
   flex-wrap: wrap;
   align-content: center;
-  gap: var(--space-2);
+  row-gap: var(--space-1);
 }
 
 .chip {
-  padding: 0.25rem 0.8rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-bg);
   font-size: var(--fs-sm);
-  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.chip:not(:last-child)::after {
+  content: "·";
+  margin-inline: 0.5em;
 }
 
 /* ---------- 7-1. Experience (걸어온 길) ---------- */
@@ -808,11 +752,6 @@ section {
 .feature {
   display: grid;
   gap: var(--space-5);
-  padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-card);
 }
 
 .feature__title {
@@ -864,6 +803,7 @@ section {
   grid-auto-flow: column;
   grid-auto-columns: min(68%, 15rem);
   gap: var(--space-4);
+  margin-top: var(--space-4);
   overflow-x: auto;
   padding-bottom: var(--space-3);
   scroll-snap-type: x proximity;
@@ -879,7 +819,6 @@ section {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-card);
 }
 
 .shot__caption {
@@ -920,7 +859,7 @@ section {
 .career__row {
   display: grid;
   gap: var(--space-2);
-  padding-block: var(--space-5);
+  padding-block: var(--space-4);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -944,6 +883,7 @@ section {
 
 .career__desc {
   max-width: 62ch;
+  color: var(--color-text-muted);
 }
 
 /* 강점과 한계를 나란히: 장부의 차변·대변처럼 두 칸 */
@@ -951,11 +891,6 @@ section {
   display: grid;
   gap: var(--space-5);
   margin-top: var(--space-7);
-  padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-card);
 }
 
 .honest__title {
@@ -1265,8 +1200,19 @@ section {
   color: var(--color-primary-hover);
 }
 
+/* 활동 이름은 한 줄에 하나씩 또렷하게 */
 .career__chips {
-  margin-top: var(--space-3);
+  display: grid;
+  margin-top: var(--space-2);
+}
+
+.career__chips .chip {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.career__chips .chip::after {
+  content: none;
 }
 
 .contact-form {
@@ -1274,9 +1220,8 @@ section {
   gap: var(--space-2);
   padding: var(--space-5);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-card);
 }
 
 .form-field {
@@ -1307,7 +1252,7 @@ section {
 .form-field input::placeholder,
 .form-field textarea::placeholder {
   color: var(--color-text-muted);
-  opacity: 0.85;
+  opacity: 1;
 }
 
 .form-field input:focus,
@@ -1477,7 +1422,7 @@ section {
 
   /* fill-mode를 backwards로 두면 애니메이션이 끝난 뒤 hover 효과(transform)를 방해하지 않습니다 */
   .js .reveal.visible {
-    animation: reveal-up 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: reveal-up 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   .projects__grid .reveal:nth-child(3n + 2),
@@ -1519,8 +1464,7 @@ section {
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
-    filter: blur(6px);
+    transform: translateY(12px);
   }
 }
 
@@ -1597,7 +1541,11 @@ section {
   }
 
   .section {
-    padding-block: var(--space-9);
+    padding-block: var(--space-8);
+  }
+
+  .hero__role {
+    min-height: 1.75em;
   }
 
   .about__grid {
@@ -1612,13 +1560,11 @@ section {
   .feature {
     grid-template-columns: 1.5fr 1fr;
     gap: var(--space-7);
-    padding: var(--space-6);
   }
 
   .honest {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-7);
-    padding: var(--space-6);
   }
 
   .career__row {
@@ -1629,7 +1575,7 @@ section {
 
   .skill-row {
     grid-template-columns: minmax(16rem, 1fr) 1.6fr;
-    align-items: center;
+    align-items: baseline;
     gap: var(--space-6);
   }
 
@@ -1656,6 +1602,13 @@ section {
 
 /* 데스크톱 (1024px 이상) */
 @media (min-width: 1024px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: calc(var(--header-height) + var(--space-7)) var(--space-8);
+  }
+
   .about__grid {
     grid-template-columns: 340px 1fr;
     gap: var(--space-8);
