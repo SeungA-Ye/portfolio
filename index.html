@@ -9,10 +9,10 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
 
   <!--
-    테마(라이트/다크)를 화면이 그려지기 "전에" 적용해야 새로고침할 때 하얗게 깜빡이지 않습니다.
-    그래서 이 아주 작은 파일 하나만 defer 없이 먼저 읽습니다. (나머지 JS는 모두 defer)
+    JS 파일은 모두 defer로 연결합니다. defer는 적힌 순서대로 실행되므로
+    테마(라이트/다크)를 정하는 theme-init.js를 가장 먼저 둡니다.
   -->
-  <script src="js/theme-init.js"></script>
+  <script src="js/theme-init.js" defer></script>
 
   <!-- 웹 폰트 (Google Fonts: 허용 항목) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -42,7 +42,7 @@
 ├── css/
 │   └── style.css       # 모바일 퍼스트 스타일, 라이트/다크 변수
 ├── js/
-│   ├── theme-init.js   # 첫 화면 전에 테마 적용 (깜빡임 방지)
+│   ├── theme-init.js   # 저장된 테마 또는 시스템 설정으로 테마 결정
 │   ├── config.js       # GitHub 아이디, 타이핑 문구 등 설정
 │   └── main.js         # 모든 인터랙션 (이벤트 → 상태 → 렌더링)
 ├── images/             # 프로필 이미지, 파비콘, 앱 화면(tori/)
@@ -68,7 +68,7 @@
 
 - ✅ 언어별 프로젝트 필터 (`array.filter()`)
 - ✅ Hero 타이핑 효과
-- ✅ 시스템 다크 모드 감지 (`prefers-color-scheme`)
+- ✅ 시스템 다크 모드 감지 (CSS `prefers-color-scheme` 미디어 쿼리 + JS `matchMedia`)
 - ✅ Formspree 실제 전송 (`js/config.js`의 `formspreeEndpoint`를 채우면 동작, 비우면 데모 모드)
 
 ## 🔁 "상태 → 렌더링" 흐름
@@ -108,7 +108,7 @@ GitHub API는 인증 없이 **시간당 60회**만 호출할 수 있어서, 같�
 - `var` 없이 `const` / `let`만 사용
 - HTML에 `onclick` 없음: 모든 이벤트는 `addEventListener`
 - 인라인 스타일(`style="..."`) 없음: 상태는 클래스(`.active`, `.visible`, `.scrolled`, `.is-invalid`)로 표현하고 `classList.add / remove / toggle`로 바꿉니다
-- JS는 `defer`로 연결. 단, `theme-init.js`만 일부러 `defer` 없이 `<head>`에서 실행합니다. 화면이 그려지기 전에 테마를 정해야 다크 모드에서 새로고침할 때 하얀 화면이 번쩍이지 않기 때문입니다.
+- JS 파일 3개는 모두 `defer`로 연결합니다. `theme-init.js`가 가장 먼저 실행되어 테마를 정하고, 그 전의 첫 화면은 CSS의 `prefers-color-scheme` 미디어 쿼리가 시스템 다크 모드를 따르게 해서 하얀 화면이 번쩍이는 것을 줄였습니다.
 - GitHub 데이터는 `innerHTML`에 넣기 전 `escapeHTML()`로 특수문자를 바꿔 XSS를 막습니다.
 
 ## 💡 배운 점 정리

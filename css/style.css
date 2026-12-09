@@ -99,6 +99,32 @@
   --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 0.35), 0 18px 40px rgb(0 0 0 / 0.45);
 }
 
+/* 첫 화면 대비책: JS(theme-init.js)가 테마를 정하기 전에도 시스템 다크 모드를 따릅니다.
+   data-theme이 아직 없을 때만 적용되고, 값은 위 [data-theme="dark"]와 같게 유지합니다. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --color-bg: #111413;
+    --color-surface: #191d1c;
+    --color-surface-2: #161a19;
+    --color-text: #ecebe6;
+    --color-text-muted: #a5a9a2;
+    --color-border: #2b3230;
+    --color-primary: #5ccaa9;
+    --color-primary-hover: #82dbbf;
+    --color-primary-soft: #1c302a;
+    --color-on-primary: #0b1d18;
+    --color-accent: #f2a466;
+    --color-danger: #ff8b7b;
+    --color-success: #6fd6a2;
+    --color-header-scrolled: rgb(17 20 19 / 0.86);
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+    --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 0.35), 0 18px 40px rgb(0 0 0 / 0.45);
+  }
+}
+
 /* ---------- 2. 기본 / 리셋 ---------- */
 *,
 *::before,
