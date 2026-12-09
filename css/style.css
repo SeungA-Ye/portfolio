@@ -776,6 +776,95 @@ section {
   font-weight: 500;
 }
 
+/* ---------- 7-1. Experience (걸어온 길) ---------- */
+
+/* 대표 프로젝트: 왼쪽은 소개 글, 오른쪽은 장부처럼 줄로 나눈 기능 목록 */
+.feature {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.feature__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.feature__role {
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.feature__body > p:not(.feature__role) {
+  max-width: 60ch;
+  margin-top: var(--space-4);
+}
+
+.feature__subtitle {
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1.5px solid var(--color-text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.feature__list li {
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.feature__list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* 경력 장부: 구분 / 활동 / 개발로 이어진 것 */
+.career {
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--color-text);
+}
+
+.career__row {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.career__type {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.career__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: 1.35;
+}
+
+.career__org {
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.career__desc {
+  max-width: 62ch;
+}
+
 /* ---------- 8. Projects (Grid) ---------- */
 .filter-bar {
   display: flex;
@@ -1357,6 +1446,18 @@ section {
 
   .about__photo {
     width: 100%;
+  }
+
+  .feature {
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--space-7);
+    padding: var(--space-6);
+  }
+
+  .career__row {
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: var(--space-5);
+    align-items: baseline;
   }
 
   .skill-row {
