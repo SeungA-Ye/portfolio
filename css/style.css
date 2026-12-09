@@ -832,6 +832,47 @@ section {
   margin-top: var(--space-3);
 }
 
+/* 앱 화면: 좁은 화면에서는 옆으로 넘겨 보고, 넓은 화면에서는 3장을 나란히 */
+.shots {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(68%, 15rem);
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding-bottom: var(--space-3);
+  scroll-snap-type: x proximity;
+}
+
+.shot {
+  scroll-snap-align: start;
+}
+
+.shot__img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.shot__caption {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.shot__caption strong {
+  display: block;
+  color: var(--color-text);
+}
+
+.shots__note {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
 .work__subtitle {
   margin-top: var(--space-7);
   font-family: var(--font-display);
@@ -1471,6 +1512,14 @@ section {
 
 /* 태블릿 (768px 이상) */
 @media (min-width: 768px) {
+  .shots {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 48rem;
+    padding-bottom: 0;
+    overflow-x: visible;
+  }
+
   :root {
     --header-height: 72px;
     --fs-2xl: 2.25rem;
