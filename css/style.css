@@ -781,16 +781,21 @@ section {
   font-weight: 700;
 }
 
+.feature-list {
+  margin-top: var(--space-6);
+}
+
+/* 기능 목록: 화면이 넓어지면 2열, 3열로 나뉩니다 */
+.feature__list {
+  display: grid;
+  column-gap: var(--space-6);
+}
+
 .feature__list li {
   padding-block: 0.65rem;
   border-bottom: 1px solid var(--color-border);
   font-size: var(--fs-sm);
   font-weight: 500;
-}
-
-.feature__list li:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
 }
 
 .feature__stack {
@@ -803,7 +808,6 @@ section {
   grid-auto-flow: column;
   grid-auto-columns: min(68%, 15rem);
   gap: var(--space-4);
-  margin-top: var(--space-4);
   overflow-x: auto;
   padding-bottom: var(--space-3);
   scroll-snap-type: x proximity;
@@ -838,10 +842,19 @@ section {
   color: var(--color-text-muted);
 }
 
-.work__subtitle {
-  margin-top: var(--space-7);
+/* 섹션 안의 작은 묶음 제목 (걸어온 길, 함께 일한다면, GitHub 저장소 등) */
+.subsection-title {
+  margin-top: var(--space-8);
   font-family: var(--font-display);
   font-size: var(--fs-xl);
+  line-height: 1.35;
+}
+
+.subsection-lead {
+  max-width: 60ch;
+  margin-block: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
 }
 
 /* 경력 장부: 구분 / 활동 / 개발로 이어진 것 */
@@ -1530,9 +1543,13 @@ section {
   .shots {
     grid-auto-flow: row;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 48rem;
+    max-width: 44rem;
     padding-bottom: 0;
     overflow-x: visible;
+  }
+
+  .feature__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   :root {
@@ -1602,11 +1619,6 @@ section {
     width: 100%;
   }
 
-  .feature {
-    grid-template-columns: 1.5fr 1fr;
-    gap: var(--space-7);
-  }
-
   .honest {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-7);
@@ -1647,6 +1659,17 @@ section {
 
 /* 데스크톱 (1024px 이상) */
 @media (min-width: 1024px) {
+  /* 대표 프로젝트: 왼쪽에 소개 글, 오른쪽에 앱 화면 3장 */
+  .feature {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .feature__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .hero {
     display: flex;
     align-items: center;

@@ -242,7 +242,7 @@ const formatDate = (iso) =>
 const createProjectCard = ({ name, description, url, homepage, language, stars, forks, updatedAt }) => `
   <article class="project-card reveal">
     <div class="project-card__top">
-      <h3 class="project-card__title">${escapeHTML(name)}</h3>
+      <h4 class="project-card__title">${escapeHTML(name)}</h4>
       ${language ? `<span class="lang" data-lang="${escapeHTML(language)}">${escapeHTML(language)}</span>` : ''}
     </div>
     <p class="project-card__desc">${description ? escapeHTML(description) : '아직 설명이 없는 저장소예요.'}</p>

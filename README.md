@@ -14,17 +14,14 @@
 
 ## 🧭 페이지 구성
 
-과제 필수 섹션(Hero, About, Skills, Projects, Contact, Footer)에 제 이야기를 담은 섹션 3개를 더했습니다.
+과제 필수 섹션 6개(Hero, About, Skills, Projects, Contact, Footer)로만 구성했습니다. 메뉴도 About, Skills, Projects, Contact 네 개입니다.
 
 | 섹션 | 내용 |
 | --- | --- |
 | Hero | 인사말, 타이핑 효과, CTA 버튼 2개, 나의 성장 장부 |
-| Work | 대표 프로젝트 '책벌레 토리' 소개와 앱 화면 (추가) |
-| About | 자기소개, 프로필 이미지 |
-| Skills | 할 수 있는 일과 기술 목록 |
-| Career | 걸어온 길: 학습, 활동, 사업, 창업 교육, 전공 (추가) |
-| Projects | GitHub API로 불러온 저장소 카드, 언어별 필터 |
-| Fit | 함께 일한다면: 잘하는 것과 배우는 중인 것 (추가) |
+| About | 자기소개, 프로필 이미지, 걸어온 길(학습, 활동, 사업, 창업 교육, 전공) |
+| Skills | 할 수 있는 일과 기술 목록, 함께 일한다면(잘하는 것과 배우는 중인 것) |
+| Projects | 대표 프로젝트 '책벌레 토리'와 앱 화면, GitHub API로 불러온 저장소 카드와 언어별 필터 |
 | Contact | 문의 폼 (이름, 이메일, 메시지), 이메일과 SNS |
 | Footer | 저작권, 소셜 링크 |
 
