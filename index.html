@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- ✏️ 이름과 소개 문구를 내 것으로 바꾸세요 -->
-  <title>예승아 | 개발을 배우는 엄마의 포트폴리오</title>
-  <meta name="description" content="코디세이에서 개발을 공부하는 엄마, 예승아가 HTML, CSS, JavaScript로 처음부터 만든 포트폴리오입니다." />
+  <title>예승아 | AI로 서비스를 만드는 엄마의 포트폴리오</title>
+  <meta name="description" content="AI 그림책 친구 ‘책벌레 토리’를 직접 만들어 운영하고, 코디세이에서 기초부터 다시 배우는 예승아의 포트폴리오입니다." />
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
 
   <!--
@@ -39,9 +39,10 @@
       <a class="nav__logo" href="#hero">SEUNGA<span>.</span></a>
 
       <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#work">Work</a></li>
         <li><a class="nav__link" href="#about">About</a></li>
-        <li><a class="nav__link" href="#experience">Career</a></li>
         <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#experience">Career</a></li>
         <li><a class="nav__link" href="#projects">Projects</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
       </ul>
@@ -78,14 +79,14 @@
           <p class="hero__role">
             <span class="visually-hidden" id="typing-sr"></span>
             <!-- 타이핑 효과가 쓰는 문구는 js/config.js의 typingPhrases에서 바꿉니다 -->
-            <span id="typing-text" aria-hidden="true">코디세이에서 개발을 배우는 엄마예요.</span><span class="caret" aria-hidden="true"></span>
+            <span id="typing-text" aria-hidden="true">AI로 실제 서비스를 만들고 운영해요.</span><span class="caret" aria-hidden="true"></span>
           </p>
           <p class="hero__desc">
-            회계를 전공하고 아이를 키우던 엄마가, 바이브코딩으로 앱을 만들다 코드가 궁금해졌어요.
-            그래서 라이브러리 없이 HTML, CSS, JavaScript만으로 이 사이트를 처음부터 직접 만들었습니다.
+            아이를 위한 AI 서비스 ‘책벌레 토리’를 혼자 기획하고 만들어 실서버에서 운영하고 있어요.
+            AI가 쓴 코드를 제대로 읽고 판단하고 싶어, 코디세이에서 기초부터 다시 배우는 중입니다.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#projects">프로젝트 보기</a>
+            <a class="btn btn--primary" href="#work">대표 프로젝트 보기</a>
             <a class="btn btn--ghost" href="#contact">연락하기</a>
           </div>
         </div>
@@ -108,6 +109,105 @@
             </tfoot>
           </table>
         </figure>
+      </div>
+    </section>
+
+    <!-- ========== Work (대표 프로젝트) ========== -->
+    <section class="section section--alt" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <h2 class="section-title" id="work-title">대표 프로젝트</h2>
+          <p class="section-lead">
+            AI로 무엇을 만들 수 있는지보다, 누구의 어떤 문제를 풀었는지를 먼저 보여 드리고 싶어요.
+          </p>
+        </header>
+
+        <article class="feature reveal">
+          <div class="feature__body">
+            <h3 class="feature__title">책벌레 토리</h3>
+            <p class="feature__role">기획 · 개발 · 운영 (1인) · 실서버 운영 중</p>
+            <ul class="chip-list feature__stack" aria-label="사용 기술">
+              <li class="chip">Next.js</li>
+              <li class="chip">React</li>
+              <li class="chip">TypeScript</li>
+              <li class="chip">Claude API</li>
+            </ul>
+            <p>
+              아이가 읽은 <strong>바로 그 그림책</strong>을 아는 AI 친구예요. 부모가 책 몇 쪽을 사진으로 찍어 두면,
+              토리가 그 책의 글과 그림을 바탕으로 아이에게 묻고, 기다리고, 칭찬합니다.
+              대화가 끝나면 아이가 한 말과 집에서 해 볼 놀이를 담은 리포트가 부모에게 전달돼요.
+            </p>
+            <p>
+              “재밌었어?” “응.”으로 끝나던 책 읽기를 바꾸고 싶어 직접 만들었습니다.
+              아이와 30회 넘게 써 보며 질문 방식과 기다리는 시간을 고쳐 왔어요.
+            </p>
+          </div>
+          <div class="feature__side">
+            <h4 class="feature__subtitle">직접 만든 기능</h4>
+            <ul class="feature__list">
+              <li>책 사진 읽기와 책 노트</li>
+              <li>아이와 나누는 목소리 대화</li>
+              <li>부모에게 보내는 대화 리포트</li>
+              <li>영어 그림책 4단계 말하기 모드</li>
+              <li>가족 코드와 7일 체험</li>
+              <li>운영자 관리 화면</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 사례 정리: 문제 → AI 활용 → 검증 → 비용 → 안전 -->
+        <h3 class="work__subtitle reveal">만들면서 내린 판단</h3>
+        <ol class="career career--tight">
+          <li class="career__row reveal">
+            <p class="career__type">문제</p>
+            <div class="career__what">
+              <h4 class="career__title">읽고 나면 끊기는 대화</h4>
+            </div>
+            <p class="career__desc">
+              책을 다 읽으면 “재밌었어?” “응.”으로 대화가 끝났어요. 독서기기를 써도 아이가 무엇을 이해했는지 알 수 없다는 점을 풀어야 할 문제로 정했습니다.
+            </p>
+          </li>
+
+          <li class="career__row reveal">
+            <p class="career__type">AI 활용</p>
+            <div class="career__what">
+              <h4 class="career__title">그 책을 아는 대화 상대</h4>
+            </div>
+            <p class="career__desc">
+              책 사진에서 글과 그림을 읽어 책 노트를 만들고, 그 내용으로 아이와 목소리로 대화하게 했어요. Claude API를 서비스에 연결하고, 묻고 기다리고 칭찬하는 대화 규칙을 직접 설계했습니다.
+            </p>
+          </li>
+
+          <li class="career__row reveal">
+            <p class="career__type">검증</p>
+            <div class="career__what">
+              <h4 class="career__title">아이와 30회 넘는 실사용</h4>
+            </div>
+            <p class="career__desc">
+              실제 사용자인 아이와 30회 넘게 써 보며 질문 방식과 기다리는 시간을 고쳤어요. 만들고 끝내지 않고, 쓰는 모습을 보고 다시 고치는 과정을 반복했습니다.
+            </p>
+          </li>
+
+          <li class="career__row reveal">
+            <p class="career__type">비용</p>
+            <div class="career__what">
+              <h4 class="career__title">기능별 AI 원가 계산</h4>
+            </div>
+            <p class="career__desc">
+              한 가족이 한 달 동안 쓰는 AI 비용을 기능별로 계산했어요. 비용의 절반 이상이 책 사진 읽기에서 나온다는 것을 확인하고, 더 가벼운 모델로 바꿨을 때의 손익분기까지 따져 가격을 정했습니다.
+            </p>
+          </li>
+
+          <li class="career__row reveal">
+            <p class="career__type">안전</p>
+            <div class="career__what">
+              <h4 class="career__title">아이가 쓰는 AI의 기준</h4>
+            </div>
+            <p class="career__desc">
+              위험한 말에 대한 응답 규칙, 부모 동의, 대화 기록을 기기 안에 두는 구조를 먼저 세웠어요. 아이가 쓰는 서비스는 기능보다 안전이 먼저라고 생각합니다.
+            </p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -145,6 +245,136 @@
       </div>
     </section>
 
+    <!-- ========== Skills ========== -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <h2 class="section-title" id="skills-title">할 수 있는 일</h2>
+          <p class="section-lead">
+            도구 이름을 늘어놓기보다, 그 도구로 실제 무엇을 했는지 기준으로 나눴어요.
+            AI와 함께 쓴 기술과 손으로 직접 익힌 기술도 구분했습니다.
+          </p>
+        </header>
+
+        <!-- ✏️ 기술 스택 -->
+        <div class="skills__list">
+          <article class="skill-row reveal">
+            <div class="skill-row__head">
+              <span class="skill-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" /></svg>
+              </span>
+              <div>
+                <h3 class="skill-row__title">AI로 서비스 만들기</h3>
+                <p class="skill-row__desc">AI 코딩 도구와 함께 기획부터 배포, 운영까지</p>
+              </div>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">AI 코딩 도구 활용</li>
+              <li class="chip">대화 규칙·프롬프트 설계</li>
+              <li class="chip">Claude API 연동</li>
+              <li class="chip">이미지 인식 활용</li>
+              <li class="chip">음성 대화</li>
+              <li class="chip">Next.js</li>
+              <li class="chip">React</li>
+              <li class="chip">TypeScript</li>
+            </ul>
+          </article>
+
+          <article class="skill-row reveal">
+            <div class="skill-row__head">
+              <span class="skill-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" /></svg>
+              </span>
+              <div>
+                <h3 class="skill-row__title">손으로 익힌 기초</h3>
+                <p class="skill-row__desc">AI가 쓴 코드를 읽고 고치려고 직접 배운 것</p>
+              </div>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">HTML5</li>
+              <li class="chip">CSS3</li>
+              <li class="chip">JavaScript (ES6+)</li>
+              <li class="chip">Python</li>
+              <li class="chip">반응형 웹</li>
+              <li class="chip">DOM · 이벤트 · 비동기</li>
+            </ul>
+          </article>
+
+          <article class="skill-row reveal">
+            <div class="skill-row__head">
+              <span class="skill-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.6 17.2a1.6 1.6 0 0 0 2.3 2.3l5.7-5.7a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.1-.4-.4-2.1z" /></svg>
+              </span>
+              <div>
+                <h3 class="skill-row__title">개발 환경과 도구</h3>
+                <p class="skill-row__desc">코디세이 과제로 직접 세팅하고 검증</p>
+              </div>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">Git &amp; GitHub</li>
+              <li class="chip">Linux 터미널</li>
+              <li class="chip">Docker</li>
+              <li class="chip">VS Code</li>
+              <li class="chip">GitHub Pages</li>
+            </ul>
+          </article>
+
+          <article class="skill-row reveal">
+            <div class="skill-row__head">
+              <span class="skill-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6" /></svg>
+              </span>
+              <div>
+                <h3 class="skill-row__title">숫자와 판단</h3>
+                <p class="skill-row__desc">회계 전공으로 다진, 근거를 세우는 힘</p>
+              </div>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">AI 원가 계산</li>
+              <li class="chip">손익분기 분석</li>
+              <li class="chip">가격 설계</li>
+              <li class="chip">아이 안전 · 개인정보 기준</li>
+            </ul>
+          </article>
+
+          <article class="skill-row reveal">
+            <div class="skill-row__head">
+              <span class="skill-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /></svg>
+              </span>
+              <div>
+                <h3 class="skill-row__title">전달과 소통</h3>
+                <p class="skill-row__desc">만든 것을 설명하고, 듣고, 고치기</p>
+              </div>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">콘텐츠 기획 · 제작</li>
+              <li class="chip">글쓰기</li>
+              <li class="chip">SNS 운영</li>
+              <li class="chip">사용자 테스트</li>
+            </ul>
+          </article>
+
+          <article class="skill-row reveal">
+            <div class="skill-row__head">
+              <span class="skill-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 15c0-3-2.5-5-7-5 0 4 2.5 5 7 5z" /></svg>
+              </span>
+              <div>
+                <h3 class="skill-row__title">지금 배우는 중</h3>
+                <p class="skill-row__desc">코디세이 AI 올인원 과정</p>
+              </div>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">AI 심화 · 응용</li>
+              <li class="chip">React 기초 다지기</li>
+              <li class="chip">동료 코드 리뷰</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== Experience (걸어온 길) ========== -->
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
@@ -156,36 +386,8 @@
           </p>
         </header>
 
-        <!-- 대표 프로젝트 -->
-        <article class="feature reveal">
-          <div class="feature__body">
-            <h3 class="feature__title">책벌레 토리</h3>
-            <p class="feature__role">기획 · 개발 · 운영 (1인) · 실서버 운영 중</p>
-            <p>
-              아이가 읽은 <strong>바로 그 그림책</strong>을 아는 AI 친구예요. 부모가 책 몇 쪽을 사진으로 찍어 두면,
-              토리가 그 책의 글과 그림을 바탕으로 아이에게 묻고, 기다리고, 칭찬합니다.
-              대화가 끝나면 아이가 한 말과 집에서 해 볼 놀이를 담은 리포트가 부모에게 전달돼요.
-            </p>
-            <p>
-              “재밌었어?” “응.”으로 끝나던 책 읽기를 바꾸고 싶어 직접 만들었습니다.
-              아이와 30회 넘게 써 보며 질문 방식과 기다리는 시간을 고쳐 왔어요.
-            </p>
-          </div>
-          <div class="feature__side">
-            <h4 class="feature__subtitle">직접 만든 기능</h4>
-            <ul class="feature__list">
-              <li>책 사진 읽기와 책 노트</li>
-              <li>아이와 나누는 목소리 대화</li>
-              <li>부모에게 보내는 대화 리포트</li>
-              <li>영어 그림책 4단계 말하기 모드</li>
-              <li>가족 코드와 7일 체험</li>
-              <li>운영자 관리 화면</li>
-            </ul>
-          </div>
-        </article>
-
         <!-- 경력 장부: 구분 / 활동 / 개발로 이어진 것 -->
-        <ol class="career">
+        <ol class="career career--tight">
           <li class="career__row reveal">
             <p class="career__type">학습</p>
             <div class="career__what">
@@ -249,78 +451,12 @@
       </div>
     </section>
 
-    <!-- ========== Skills ========== -->
-    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <header class="section-header reveal">
-          <h2 class="section-title" id="skills-title">다룰 수 있는 기술</h2>
-          <p class="section-lead">지금 쓸 수 있는 것과, 지금 배우고 있는 것을 솔직하게 나눴어요.</p>
-        </header>
-
-        <!-- ✏️ 기술 스택 -->
-        <div class="skills__list">
-          <article class="skill-row reveal">
-            <div class="skill-row__head">
-              <span class="skill-row__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" /></svg>
-              </span>
-              <div>
-                <h3 class="skill-row__title">Frontend</h3>
-                <p class="skill-row__desc">웹 페이지의 구조, 스타일, 동작</p>
-              </div>
-            </div>
-            <ul class="chip-list">
-              <li class="chip">HTML5</li>
-              <li class="chip">CSS3</li>
-              <li class="chip">JavaScript (ES6+)</li>
-              <li class="chip">반응형 웹</li>
-            </ul>
-          </article>
-
-          <article class="skill-row reveal">
-            <div class="skill-row__head">
-              <span class="skill-row__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.6 17.2a1.6 1.6 0 0 0 2.3 2.3l5.7-5.7a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.1-.4-.4-2.1z" /></svg>
-              </span>
-              <div>
-                <h3 class="skill-row__title">Tools</h3>
-                <p class="skill-row__desc">협업과 개발을 돕는 도구</p>
-              </div>
-            </div>
-            <ul class="chip-list">
-              <li class="chip">Git &amp; GitHub</li>
-              <li class="chip">VS Code</li>
-              <li class="chip">Chrome DevTools</li>
-              <li class="chip">Figma</li>
-            </ul>
-          </article>
-
-          <article class="skill-row reveal">
-            <div class="skill-row__head">
-              <span class="skill-row__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 15c0-3-2.5-5-7-5 0 4 2.5 5 7 5z" /></svg>
-              </span>
-              <div>
-                <h3 class="skill-row__title">Learning</h3>
-                <p class="skill-row__desc">다음 단계로 배우는 중</p>
-              </div>
-            </div>
-            <ul class="chip-list">
-              <li class="chip">React</li>
-              <li class="chip">TypeScript</li>
-              <li class="chip">웹 접근성</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ========== Projects (GitHub API) ========== -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
+    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <header class="section-header reveal">
           <h2 class="section-title" id="projects-title">GitHub 프로젝트</h2>
-          <p class="section-lead">GitHub API에서 실시간으로 불러온 저장소 목록이에요. 언어별로 골라 볼 수 있습니다.</p>
+          <p class="section-lead">코디세이 과제로 하나씩 쌓아 가는 저장소예요. GitHub API에서 실시간으로 불러오고, 언어별로 골라 볼 수 있습니다.</p>
         </header>
 
         <!-- 언어 필터 버튼: JS가 저장소 데이터를 보고 만들어 넣습니다 -->
@@ -339,7 +475,7 @@
     </section>
 
     <!-- ========== Contact ========== -->
-    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container contact__grid">
         <div class="contact__intro reveal">
           <h2 class="section-title" id="contact-title">함께 이야기해요</h2>

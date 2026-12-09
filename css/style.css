@@ -828,12 +828,26 @@ section {
   padding-bottom: 0;
 }
 
+.feature__stack {
+  margin-top: var(--space-3);
+}
+
+.work__subtitle {
+  margin-top: var(--space-7);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+}
+
 /* 경력 장부: 구분 / 활동 / 개발로 이어진 것 */
 .career {
   margin: var(--space-7) 0 0;
   padding: 0;
   list-style: none;
   border-top: 1.5px solid var(--color-text);
+}
+
+.career--tight {
+  margin-top: var(--space-4);
 }
 
 .career__row {
