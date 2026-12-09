@@ -1168,6 +1168,40 @@ section {
   text-underline-offset: 5px;
 }
 
+.contact__channels {
+  display: grid;
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.contact__channels li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact__channels span {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* 본문 안 링크 */
+.text-link {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration-thickness: 1.5px;
+}
+
+.text-link:hover {
+  color: var(--color-primary-hover);
+}
+
+.career__chips {
+  margin-top: var(--space-3);
+}
+
 .contact-form {
   display: grid;
   gap: var(--space-2);
@@ -1306,6 +1340,14 @@ section {
   width: 19px;
   height: 19px;
   fill: currentColor;
+}
+
+.social-link--stroke svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .social-link:hover {
